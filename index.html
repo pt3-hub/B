@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💘</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #ff9acb, #ff5fa2);
+  overflow: hidden;
+  color: white;
+  text-align: center;
+}
+
+.screen {
+  display: none;
+  height: 100vh;
+  width: 100vw;
+  padding: 30px;
+  box-sizing: border-box;
+  animation: fadeIn 1s ease;
+}
+
+.screen.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+button {
+  padding: 12px 28px;
+  font-size: 18px;
+  border-radius: 30px;
+  border: none;
+  margin: 10px;
+  cursor: pointer;
+  background: white;
+  color: #ff4081;
+  transition: transform 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+.option {
+  width: 240px;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 22px;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* NO button */
+#noBtn {
+  position: absolute;
+  transition: top 2.5s ease, left 2.5s ease;
+}
+
+/* Heart burst */
+.burst {
+  position: absolute;
+  font-size: 24px;
+  animation: burst 1.5s ease forwards;
+}
+
+@keyframes burst {
+  from { transform: scale(0); opacity: 1; }
+  to {
+    transform: translate(var(--x), var(--y)) scale(1.5);
+    opacity: 0;
+  }
+}
+
+/* Delayed text */
+.fade-in-delayed {
+  animation: delayedFade 2s ease forwards;
+}
+
+@keyframes delayedFade {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREENS -->
+
+<div class="screen active" id="s1">
+  <h1>Hi baby 😘</h1>
+  <button onclick="go('s2')">NEXT</button>
+</div>
+
+<div class="screen" id="s2">
+  <h2>
+    Before we continue, let me ask you a few questions.<br>
+    I want to know how well you know me.
+  </h2>
+  <button onclick="go('q1')">NEXT</button>
+</div>
+
+<div class="screen" id="q1">
+  <h2>When is my birthday?</h2>
+  <button class="option" onclick="wrong('Been a year still don’t know my birthday 😤')">5th May</button>
+  <button class="option" onclick="right('You remember this because I kept bothering you about it 😌','q2')">5th Aug</button>
+</div>
+
+<div class="screen" id="q2">
+  <h2>Tell me the date of our first kiss?</h2>
+  <p>(Think carefully 😌)</p>
+  <button class="option" onclick="wrong('I knew you would forgot 😤')">Oct 25</button>
+  <button class="option" onclick="right('Am sure… This is pure luck… Right answer though 😌','s3')">Oct 23</button>
+  <button class="option" onclick="wrong('I knew you would forgot 😤')">Oct 15</button>
+</div>
+
+<div class="screen" id="s3">
+  <h2>
+    I know… you hate these kind of questions which include calendar dates 😌<br><br>
+    But at least you should remember little special dates, right??
+  </h2>
+  <button onclick="go('q3')">NEXT</button>
+</div>
+
+<div class="screen" id="q3">
+  <h2>How important you are in my life?</h2>
+  <button class="option" onclick="importance()">Important</button>
+  <button class="option" onclick="importance()">Very important</button>
+  <button class="option" onclick="importance()">Extremely important</button>
+</div>
+
+<div class="screen" id="valentine">
+  <h1>Will you be my Valentine? 💘</h1>
+  <button onclick="yes()">YES</button>
+  <button id="noBtn">NO</button>
+</div>
+
+<div class="screen" id="love">
+  <h1 id="loveText"></h1>
+  <p id="alwaysText" style="opacity:0;">and I always will…</p>
+</div>
+
+<div class="screen" id="last">
+  <h1>I love you baby 🩷</h1>
+</div>
+
+<script>
+const name = "Akash";
+
+/* navigation */
+function go(id) {
+  document.querySelector('.active').classList.remove('active');
+  document.getElementById(id).classList.add('active');
+}
+
+/* quiz */
+function wrong(msg) {
+  alert(msg);
+}
+
+function right(msg, next) {
+  alert(msg);
+  go(next);
+}
+
+/* q3 */
+function importance() {
+  alert("Ahhmmm… lil more than extreme… I love you 🩷");
+  go('valentine');
+  startNo();
+}
+
+/* NO wandering */
+function startNo() {
+  const no = document.getElementById("noBtn");
+  let moves = 0;
+
+  const wander = setInterval(() => {
+    no.style.left = Math.random() * 70 + "vw";
+    no.style.top = Math.random() * 70 + "vh";
+    moves++;
+    if (moves > 6) {
+      clearInterval(wander);
+      no.style.display = "none";
+    }
+  }, 2000);
+}
+
+/* YES */
+function yes() {
+  go('love');
+  document.getElementById("loveText").innerText = `I love you ${name} 🩷`;
+  burst();
+
+  setTimeout(() => {
+    document.getElementById("alwaysText").classList.add("fade-in-delayed");
+  }, 2000);
+
+  setTimeout(() => {
+    go('last');
+  }, 5000);
+}
+
+/* hearts */
+setInterval(() => {
+  const h = document.createElement("div");
+  h.className = "heart";
+  h.innerText = "🩷";
+  h.style.left = Math.random() * 100 + "vw";
+  h.style.animationDuration = (4 + Math.random() * 3) + "s";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 7000);
+}, 300);
+
+/* heart burst */
+function burst() {
+  for (let i = 0; i < 35; i++) {
+    const b = document.createElement("div");
+    b.className = "burst";
+    b.innerText = "💗";
+    b.style.left = "50vw";
+    b.style.top = "50vh";
+    b.style.setProperty("--x", (Math.random()*400-200)+"px");
+    b.style.setProperty("--y", (Math.random()*400-200)+"px");
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 1500);
+  }
+}
+</script>
+
+</body>
+</html>
